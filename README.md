@@ -1,4 +1,23 @@
-# VideoSafe AI Dashboard - Setup & Run Guide
+# VideoSafe: AI video moderation dashboard
+
+Upload a video and get one clear verdict (safe or flagged) with the reasons, while you watch the progress live.
+
+**Live demo:** https://video-sensitivity-app-b9q8.vercel.app
+
+## How it works
+1. **Upload:** the React dashboard sends the video to a Node.js/Express API (JWT login, admin and user roles). The file is stored and a processing job starts.
+2. **Frame sampling:** FFmpeg pulls frames at intervals so long videos don't need every frame checked.
+3. **Scoring:** each frame goes to the Sightengine moderation API (nudity, offensive content, gore), with retries. A failed frame is recorded as an error and doesn't kill the job.
+4. **Verdict:** frame scores are combined with weights into one score per category and an overall verdict, saved in MongoDB.
+5. **Live progress:** Socket.IO pushes progress and the final result to the browser, so the page updates without refreshing.
+
+Stack: React (Vite), Node.js, Express, MongoDB, Socket.IO, FFmpeg, Sightengine API, JWT. Deployed on Vercel (frontend) and Render (backend).
+
+**What I'd do next:** run several frames in parallel with a rate limit, cache results per video hash, and add a small labelled test set to measure how often the verdict is right.
+
+---
+
+## Setup and run guide
 
 ## Backend Setup
 
